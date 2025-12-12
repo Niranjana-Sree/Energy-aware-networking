@@ -1,0 +1,128 @@
+# Simulation Parameters
+simulation:
+  duration: 3600              # Total simulation time in seconds (1 hour)
+  time_step: 0.05            # Simulation time step in seconds (50ms)
+  num_nodes: 10              # Number of fog nodes
+  seed: 42                   # Random seed for reproducibility
+
+# Task Arrival Rates (Poisson lambda per second)
+arrival_rates:
+  emergency: 0.01            # Emergency tasks (rare, critical)
+  vitals: 0.2                # Vital sign monitoring tasks
+  environmental: 0.02        # Environmental sensor tasks
+  admin: 0.005               # Administrative tasks
+
+# Gateway Parameters
+gateway:
+  bundle_window: 2.0         # Time window for bundling readings (seconds)
+  base_delay: 0.03           # Base network delay (seconds)
+  jitter_sigma: 0.02         # Network jitter standard deviation
+  packet_loss: 0.01          # Packet loss probability (1%)
+  priority_hint_noise: 0.05  # Probability of incorrect priority hint
+
+# Task Execution Time (milliseconds) - Normal distribution parameters
+execution_time:
+  emergency:
+    mean: 100
+    std: 30
+  vitals:
+    mean: 400
+    std: 80
+  environmental:
+    mean: 200
+    std: 50
+  admin:
+    mean: 1500
+    std: 300
+
+# Task Deadline (TTL in seconds) - Uniform distribution parameters
+deadline:
+  emergency:
+    min: 0.4
+    max: 1.2
+  vitals:
+    min: 1.0
+    max: 3.0
+  environmental:
+    min: 30.0
+    max: 90.0
+  admin:
+    min: 120.0
+    max: 600.0
+
+# Scheduler Parameters
+scheduler:
+  alpha: 0.0005              # Aging coefficient (per second)
+  p_high: 0.8                # Priority threshold for high-priority tasks
+  r_thresh: 0.8              # Minimum reliability for high-priority tasks
+  p_quarantine: 0.8          # Max priority for quarantine nodes
+  preemption_safety_margin: 0.05  # Safety margin for preemption (seconds)
+  
+# Node Quarantine & Promotion
+quarantine:
+  initial_reliability: 0.5   # Starting reliability for new nodes
+  n_min: 20                  # Minimum tasks before promotion
+  r_promote: 0.8             # Reliability threshold for promotion
+  r_demote: 0.6              # Reliability threshold for demotion
+  ema_alpha: 0.1             # EMA smoothing factor for reliability updates
+
+# Node Capacity Classes
+node_capacity:
+  small:
+    cpu: 1.0
+    count: 4                 # Number of small nodes
+  medium:
+    cpu: 2.5
+    count: 4                 # Number of medium nodes
+  large:
+    cpu: 4.0
+    count: 2                 # Number of large nodes
+
+# ML Model Parameters - Priority Model (Decision Tree)
+ml_priority:
+  model_type: "DecisionTreeClassifier"
+  max_depth: [3, 5, 8]       # Grid search values
+  min_samples_split: 10
+  min_samples_leaf: 5
+  random_state: 42
+  test_split: 0.3            # 70% train, 30% test
+
+# ML Model Parameters - Reliability Model (Random Forest)
+ml_reliability:
+  model_type: "RandomForestClassifier"
+  n_estimators: [50, 100, 150]  # Grid search values
+  max_depth: [10, 20, None]
+  max_features: "sqrt"
+  min_samples_split: 10
+  random_state: 42
+  test_split: 0.3
+
+# Preemption Cost Model
+preemption:
+  checkpoint_time_per_kb: 0.00001  # Seconds per KB for checkpointing
+  migration_bandwidth_mbps: 10      # MB/s for task migration
+  resume_overhead: 0.01             # Fixed resume overhead (seconds)
+
+# Experiment Scenarios
+scenarios:
+  normal_load:
+    multiplier: 1.0
+  high_load:
+    multiplier: 2.0
+  emergency_burst:
+    burst_lambda: 0.5
+    burst_duration: 30
+    burst_start: 300
+  node_churn:
+    node_leave_rate: 0.001
+    node_join_rate: 0.001
+
+# Output Paths
+output:
+  tasks_csv: "data/raw/tasks.csv"
+  node_logs_csv: "data/raw/node_logs.csv"
+  orchestrator_audit_csv: "data/raw/orchestrator_audit.csv"
+  priority_features_csv: "data/processed/priority_features.csv"
+  reliability_features_csv: "data/processed/reliability_features.csv"
+  priority_model: "models/priority_dt.joblib"
+  reliability_model: "models/reliability_rf.joblib"
