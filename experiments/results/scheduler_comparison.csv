@@ -1,0 +1,4 @@
+,tasks_generated,tasks_completed,tasks_successful,deadline_misses,success_rate,wall_time
+ML-Based,870.0,870.0,859.0,0.0,0.987,0.21
+RIEGO,870.0,870.0,800.0,69.0,0.92,0.35
+FCFS,870.0,870.0,713.0,156.0,0.82,0.08

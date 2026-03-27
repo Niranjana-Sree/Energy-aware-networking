@@ -1,0 +1,7 @@
+Metric,ML-Based Scheduler,Energy-Aware Scheduler,Improvement
+Total Tasks,870,870,-
+Success Rate (%),98.51,98.28,-0.23%
+Deadline Misses,0,1,+1
+Total Energy (J),351.23,317.87,-9.50% ✓
+Avg Energy/Task (J),0.4037,0.3654,-9.50% ✓
+Avg Slack Time (s),16.66,16.63,-0.16%

@@ -1,0 +1,11 @@
+Metric,Value
+Unbundled Transmissions,870.0
+Bundled Transmissions,777.0
+Transmission Reduction (%),10.689655172413794
+Avg Tasks per Bundle,1.1196911196911197
+Data Volume Unbundled (KB),4361.500148357538
+Data Volume Bundled (KB),3053.050103850276
+Data Reduction (%),30.0
+Energy Unbundled (mJ),435.0
+Energy Bundled (mJ),388.5
+Energy Reduction (%),10.689655172413794

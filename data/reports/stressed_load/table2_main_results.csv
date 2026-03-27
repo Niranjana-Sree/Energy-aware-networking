@@ -1,0 +1,9 @@
+Metric,ML-Based (Proposed),RIEGO,FCFS
+Total Tasks,107,107,107
+Successful Tasks,107,107,106
+Failed Tasks,0,0,1
+Success Rate (%),100.00,100.00,99.07
+Deadline Misses,0,0,1
+Miss Rate (%),0.00,0.00,0.93
+Avg Exec Time (ms),89.25,41.59,122.90
+Avg Slack (s),12.25,12.26,12.26

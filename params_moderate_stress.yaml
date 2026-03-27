@@ -1,0 +1,68 @@
+simulation:
+  duration: 3600
+  time_step: 0.05
+  num_nodes: 8
+  seed: 42
+
+arrival_rates:
+  emergency: 0.012
+  vitals: 0.030
+  environmental: 0.015
+  admin: 0.006
+
+deadline:
+  emergency:
+    min: 0.3
+    max: 0.8
+  vitals:
+    min: 1.0
+    max: 2.5
+  environmental:
+    min: 8.0
+    max: 20.0
+  admin:
+    min: 30.0
+    max: 80.0
+
+node_capacity:
+  small:
+    count: 3
+    cpu: 0.75
+  medium:
+    count: 3
+    cpu: 1.875
+  large:
+    count: 2
+    cpu: 3.0
+
+execution_time:
+  emergency:
+    mean: 140
+    std: 45
+  vitals:
+    mean: 120
+    std: 40
+  environmental:
+    mean: 100
+    std: 35
+  admin:
+    mean: 80
+    std: 30
+
+scheduler:
+  alpha: 0.05
+  p_high: 0.9
+  r_thresh: 0.85
+  energy_weight: 0.4
+  reliability_weight: 0.3
+  slack_weight: 0.3
+
+gateway:
+  base_delay: 0.01
+  jitter_sigma: 0.005
+  priority_hint_noise: 0.05
+
+output:
+  tasks_csv: "data/tasks.csv"
+  orchestrator_audit_csv: "data/orchestrator_audit.csv"
+  node_logs_csv: "data/node_logs.csv"

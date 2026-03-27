@@ -121,6 +121,8 @@ class OrchestratorAudit:
     preempted_flag: bool
     slack_s: Optional[float]  # Slack at assignment time
     priority_age: Optional[float]  # Priority after aging
+    energy_cost: Optional[float] = None  # ADD THIS LINE - Energy consumed by task execution
+
     
     def to_dict(self) -> Dict:
         """Convert audit entry to dictionary for CSV export"""
@@ -140,7 +142,8 @@ class OrchestratorAudit:
             'finished_in_time': self.finished_in_time,
             'preempted_flag': self.preempted_flag,
             'slack_s': self.slack_s,
-            'priority_age': self.priority_age
+            'priority_age': self.priority_age,
+            'energy_cost': self.energy_cost  
         }
 
 

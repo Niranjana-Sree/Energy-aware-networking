@@ -1,0 +1,7 @@
+Feature,ML-Based Scheduler,Energy-Aware Scheduler
+Decision Method,"Machine Learning (RF, DT)",Multi-objective scoring
+Scoring Formula,w₁·priority + w₂·reliability + w₃·resources,w₁·energy + w₂·reliability + w₃·slack
+"Weights (w₁, w₂, w₃)","(0.3, 0.4, 0.3)","(0.4, 0.3, 0.3)"
+Primary Focus,QoS & Reliability,Energy Efficiency
+Training Required,Yes (870 tasks),No
+Complexity,O(n·m) + ML inference,O(n·m)

@@ -1,0 +1,16 @@
+cpu_load
+battery_level
+queue_length
+success_rate
+tasks_completed
+reliability_score
+rtt_ms
+uptime_s
+cpu_capacity
+recent_failures
+state_active
+state_quarantine
+est_exec_time_ms
+task_size_kb
+priority_score
+slack_s

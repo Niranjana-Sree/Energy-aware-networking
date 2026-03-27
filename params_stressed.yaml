@@ -1,0 +1,75 @@
+# STRESSED SCENARIO: Peak Hospital Load / Emergency Surge
+
+simulation:
+  duration: 3600
+  time_step: 0.05
+  num_nodes: 8  # Reduced from 10 (simulate capacity shortage)
+  seed: 42
+
+# STRESS FACTOR 1: Much tighter deadlines (realistic emergency conditions)
+deadline:
+  emergency:
+    min: 0.2
+    max: 0.5   # Very tight! (was ~10-20s)
+  vitals:
+    min: 1.0
+    max: 2.0   # Tighter (was ~5-10s)
+  environmental:
+    min: 10.0
+    max: 25.0  # Tighter (was ~30-60s)
+  admin:
+    min: 60.0
+    max: 120.0
+
+# STRESS FACTOR 2: Higher arrival rates (2x normal load)
+arrival_rates:
+  emergency: 0.006  # Increased from 0.003
+  vitals: 0.015     # Increased from 0.0075
+  environmental: 0.008  # Increased from 0.004
+  admin: 0.003      # Increased from 0.0015
+
+# STRESS FACTOR 3: Reduced node capacity (30% less power)
+node_capacity:
+  small:
+    count: 3  # Was 4
+    cpu: 0.7  # Was 1.0 (30% reduction)
+  medium:
+    count: 3  # Was 4
+    cpu: 1.75 # Was 2.5 (30% reduction)
+  large:
+    count: 2  # Same
+    cpu: 2.8  # Was 4.0 (30% reduction)
+
+# STRESS FACTOR 4: More variable execution times
+execution_time:
+  emergency:
+    mean: 120  # Slightly higher
+    std: 40
+  vitals:
+    mean: 100
+    std: 35
+  environmental:
+    mean: 80
+    std: 30
+  admin:
+    mean: 60
+    std: 25
+
+# Other parameters (copy from your original params.yaml)
+scheduler:
+  alpha: 0.05
+  p_high: 0.9
+  r_thresh: 0.85
+  energy_weight: 0.4
+  reliability_weight: 0.3
+  slack_weight: 0.3
+
+gateway:
+  base_delay: 0.01
+  jitter_sigma: 0.005
+  priority_hint_noise: 0.05
+
+output:
+  tasks_csv: "data/tasks.csv"
+  orchestrator_audit_csv: "data/orchestrator_audit.csv"
+  node_logs_csv: "data/node_logs.csv"

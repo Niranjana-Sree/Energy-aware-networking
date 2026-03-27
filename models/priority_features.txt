@@ -1,0 +1,13 @@
+type_emergency
+type_vitals
+type_environmental
+type_admin
+motion_flag
+temp_celsius
+hint_high
+hint_medium
+hint_low
+est_exec_time_ms
+task_size_kb
+ttl_seconds
+propagation_delay_s

@@ -48,6 +48,12 @@ class FogNode:
         # Execution tracking
         self.task_start_time = None
         self.task_remaining_time = 0.0
+                
+        # New node warm-up tracking
+        self.is_new = True  # New nodes start in quarantine
+        self.warmup_tasks_completed = 0
+        self.warmup_threshold = 5  # Number of tasks before graduating
+
         
     def enqueue(self, task: Task):
         """Add task to node's queue"""
@@ -186,6 +192,14 @@ class FogNode:
         
         # Check quarantine promotion
         self._check_promotion()
+                
+        # Track warm-up progress for new nodes
+        if self.is_new:
+            self.warmup_tasks_completed += 1
+            if self.warmup_tasks_completed >= self.warmup_threshold:
+                self.is_new = False
+                print(f"✅ Node {self.node_id} completed warm-up period ({self.warmup_tasks_completed} tasks)")
+
         
         # Prepare completion info
         completion_info = {

@@ -1,0 +1,4 @@
+Scheduler,Avg Node Reliability,Avg Assigned Reliability,Node Success Rate (%),Failed Tasks,Task Success Rate (%)
+ML-Based (Proposed),0.915,0.914,100.00,0,100.00
+RIEGO,0.850,0.963,25.00,0,100.00
+FCFS,0.825,0.973,12.38,1,99.07

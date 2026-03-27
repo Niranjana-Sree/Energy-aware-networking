@@ -16,6 +16,8 @@ from simulator.utils import (
     load_params, set_seed, timestamp_to_iso,
     calculate_slack, calculate_priority_age
 )
+from simulator.schedulers.energy_aware_scheduler import EnergyAwareScheduler
+
 
 
 class SimpleScheduler:
@@ -46,6 +48,55 @@ class SimpleScheduler:
             waiting_time, 
             self.alpha
         )
+                # Calculate priority with aging
+        waiting_time = current_time - task.arrival_time_ts
+        priority_age = calculate_priority_age(
+            task.priority_score, 
+            waiting_time, 
+            self.alpha
+        )
+        
+        # Check for preemption opportunity (high-priority task)
+        if priority_age >= self.p_high:
+            for node in nodes:
+                if node.current_task and node.state == 'active':
+                    # Get current task's priority
+                    current_task = node.current_task
+                    current_waiting = current_time - current_task.arrival_time_ts
+                    current_priority_age = calculate_priority_age(
+                        current_task.priority_score,
+                        current_waiting,
+                        self.alpha
+                    )
+                    
+                    # Calculate slack for both tasks
+                    new_task_slack = calculate_slack(
+                        task.deadline_ts,
+                        current_time,
+                        task.est_exec_time_ms / 1000.0,
+                        task.propagation_delay_s,
+                        0  # No queue delay if preempting
+                    )
+                    
+                    current_task_slack = calculate_slack(
+                        current_task.deadline_ts,
+                        current_time,
+                        current_task.est_exec_time_ms / 1000.0,
+                        current_task.propagation_delay_s,
+                        0
+                    )
+                    
+                    # Preempt if new task is more urgent and current has slack
+                    preemption_threshold = 0.5  # seconds
+                    if (priority_age > current_priority_age and 
+                        new_task_slack < current_task_slack - preemption_threshold):
+                        preempted = node.preempt_current_task()
+                        # Assign new high-priority task immediately
+                        node.enqueue(task)
+                        return node, "preempted_for_high_priority", priority_age, new_task_slack
+        
+        
+
         
         # Filter available nodes
         available_nodes = [n for n in nodes if n.state in ['active', 'quarantine']]
@@ -54,16 +105,32 @@ class SimpleScheduler:
             return None, "no_nodes_available", priority_age, None
         
         # High priority tasks need reliable nodes
-        if priority_age >= self.p_high:
+        """if priority_age >= self.p_high:
             eligible = [n for n in available_nodes 
                        if n.state == 'active' and n.reliability_score >= self.r_thresh]
             
             if not eligible:
-                eligible = available_nodes  # Fallback
+                eligible = available_nodes""" 
+                # High priority tasks need reliable nodes (not new nodes)
+        if priority_age >= self.p_high:
+            eligible = [n for n in available_nodes 
+                       if n.state == 'active' 
+                       and n.reliability_score >= self.r_thresh
+                       and not n.is_new]  # Skip new nodes during warm-up
+            
+            if not eligible:
+                # Fallback: allow active nodes even if new
+                eligible = [n for n in available_nodes if n.state == 'active']
+                if not eligible:
+                    eligible = available_nodes  # Last resort fallback
+
                 
             # Choose node with highest reliability and lowest queue
+                        # Choose node with lowest queue, then highest reliability, then random
+            import random
             best_node = min(eligible, 
-                          key=lambda n: (len(n.task_queue), -n.reliability_score))
+                          key=lambda n: (len(n.task_queue), -n.reliability_score, random.random()))
+
             reason = "high_priority_reliable"
         else:
             # Low/medium priority: prefer quarantine nodes or low-load nodes
@@ -74,11 +141,13 @@ class SimpleScheduler:
                 best_node = min(quarantine_nodes, key=lambda n: len(n.task_queue))
                 reason = "quarantine_testing"
             else:
-                # Choose least loaded active node
+                # Choose least loaded active node (with random tie-breaking)
+                import random
                 active_nodes = [n for n in available_nodes if n.state == 'active']
                 if active_nodes:
-                    best_node = min(active_nodes, key=lambda n: len(n.task_queue))
+                    best_node = min(active_nodes, key=lambda n: (len(n.task_queue), random.random()))
                     reason = "load_balancing"
+
                 else:
                     best_node = min(available_nodes, key=lambda n: len(n.task_queue))
                     reason = "fallback"
@@ -121,7 +190,19 @@ class Simulator:
         
         # Initialize components
         self.task_generator = TaskGenerator(params)
-        self.scheduler = SimpleScheduler(params)
+        # Try to use ML scheduler, fallback to SimpleScheduler if models not found
+        try:
+            from simulator.schedulers.energy_aware_scheduler import EnergyAwareScheduler
+            self.scheduler = EnergyAwareScheduler(
+                energy_weight=0.4,
+                reliability_weight=0.3,
+                slack_weight=0.3
+            )
+            print("  ✅ Using ML-based scheduler")
+        except FileNotFoundError:
+            print("  ⚠️  ML models not found, using SimpleScheduler")
+            self.scheduler = SimpleScheduler(params)
+
         self.nodes = self._create_nodes()
         
         # Tracking
@@ -240,7 +321,8 @@ class Simulator:
                         finished_in_time=None,
                         preempted_flag=False,
                         slack_s=slack,
-                        priority_age=priority_age
+                        priority_age=priority_age,
+                        energy_cost=None
                     )
                     self.audit_logs.append(audit)
                 
@@ -263,6 +345,12 @@ class Simulator:
                             audit.success_flag = completion_info['success']
                             audit.finished_in_time = completion_info['finished_in_time']
                             audit.preempted_flag = completed_task.preempted
+                            from simulator.utils import calculate_energy_cost
+                            audit.energy_cost = calculate_energy_cost(
+                            node.cpu_capacity,
+                            completion_info['exec_time_actual_s'],
+                            node.battery_level
+                            )
                             break
             
             # Periodic node snapshots (every 10 seconds)

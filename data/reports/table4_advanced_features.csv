@@ -1,0 +1,6 @@
+Metric,ML-Based (Proposed),Energy-Aware,FCFS (Baseline)
+Tasks Preempted,0,0,0
+Starved Tasks,0,0,21
+Avg Waiting Time (s),0.000,0.000,0.000
+Priority Aging Used,Yes,No,No
+Dynamic Re-scheduling,Yes,Yes,No

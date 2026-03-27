@@ -1,0 +1,60 @@
+Created 10 nodes: 4 small, 4 medium, 2 large
+Simulator initialized: 10 nodes, 3600s duration, 0.05s time_step
+
+============================================================
+Starting simulation: 3600s
+============================================================
+
+Generating tasks...
+Generated 870 tasks
+
+✅ Node N001 completed warm-up period (5 tasks)
+✅ Node N007 completed warm-up period (5 tasks)
+✅ Node N009 completed warm-up period (5 tasks)
+✅ Node N000 completed warm-up period (5 tasks)
+✅ Node N004 completed warm-up period (5 tasks)
+✅ Node N005 completed warm-up period (5 tasks)
+✅ Node N008 completed warm-up period (5 tasks)
+✅ Node N003 completed warm-up period (5 tasks)
+Progress: 10% (t=360.0s)
+✅ Node N002 completed warm-up period (5 tasks)
+✅ Node N006 completed warm-up period (5 tasks)
+Progress: 20% (t=720.0s)
+Progress: 30% (t=1080.0s)
+Progress: 40% (t=1440.0s)
+Progress: 50% (t=1800.0s)
+Progress: 60% (t=2160.0s)
+Progress: 70% (t=2520.0s)
+Progress: 80% (t=2880.0s)
+Progress: 90% (t=3240.0s)
+
+============================================================
+Simulation completed in 0.21s wall time
+============================================================
+
+Simulation Summary:
+  Total tasks generated: 870
+  Tasks completed: 870
+  Tasks successful: 859
+  Deadline misses: 0
+  Deadline miss rate: 0.00%
+  Node snapshots recorded: 3600
+
+Node Statistics:
+  N000: 91 tasks, success_rate=0.98, reliability=0.96, state=active
+  N001: 98 tasks, success_rate=0.98, reliability=1.00, state=active
+  N002: 77 tasks, success_rate=0.99, reliability=1.00, state=active
+  N003: 63 tasks, success_rate=0.97, reliability=0.98, state=active
+  N004: 80 tasks, success_rate=0.99, reliability=1.00, state=active
+  N005: 77 tasks, success_rate=1.00, reliability=1.00, state=active
+  N006: 76 tasks, success_rate=1.00, reliability=1.00, state=active
+  N007: 87 tasks, success_rate=0.97, reliability=0.98, state=active
+  N008: 78 tasks, success_rate=1.00, reliability=1.00, state=active
+  N009: 145 tasks, success_rate=1.00, reliability=1.00, state=active
+
+Saving results...
+  Saved 870 tasks to data/raw/tasks.csv
+  Saved 870 audit logs to data/raw/orchestrator_audit.csv
+  Saved 3600 node snapshots to data/raw/node_logs.csv
+
+All results saved successfully!
